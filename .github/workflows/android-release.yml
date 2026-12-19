@@ -104,6 +104,18 @@ jobs:
       - name: Expo Prebuild (Android)
         run: npx expo prebuild --platform android --non-interactive --no-install
 
+      - name: Fix Cashfree compileSdk / androidx.browser compatibility
+        run: |
+          node -e "
+            const fs = require('fs');
+            const p = 'android/build.gradle';
+            let g = fs.readFileSync(p, 'utf8');
+            const patch = '\nsubprojects {\n  configurations.all {\n    resolutionStrategy {\n      force \"androidx.browser:browser:1.8.0\"\n    }\n  }\n}\n';
+            if (!g.includes('androidx.browser:browser:1.8.0')) {
+              fs.writeFileSync(p, g + patch, 'utf8');
+            }
+          "
+
       - name: Build Release APK
         working-directory: android
         run: |
