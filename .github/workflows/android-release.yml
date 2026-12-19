@@ -40,6 +40,13 @@ jobs:
             exit 0
           fi
 
+          # If tag v<version> does not exist yet on GitHub, always release it
+          if ! git ls-remote --tags origin "refs/tags/v${CURR_VERSION}" | grep -q "refs/tags/v${CURR_VERSION}"; then
+            echo "Release tag v$CURR_VERSION does not exist yet — releasing!"
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           if ! git rev-parse HEAD~1 >/dev/null 2>&1; then
             echo "First commit — proceeding with release v$CURR_VERSION"
             echo "should_release=true" >> "$GITHUB_OUTPUT"
