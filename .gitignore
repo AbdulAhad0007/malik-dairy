@@ -31,7 +31,14 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+
+# web / vercel build artifacts
+web/node_modules/
+web/.next/
+.vercel/
+web/.vercel/
 
 # typescript
 *.tsbuildinfo
